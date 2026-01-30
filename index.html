@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doğum Günün Kutlu Olsun!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #ffebd0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff3f48;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .instruction {
+            color: #ff3f48;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            animation: blink 2s infinite;
+            padding: 0 20px;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Pasta ve mumlar için konteyner */
+        .cake-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            margin-bottom: 40px;
+        }
+        
+        /* Pasta */
+        .cake {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 330px;
+            height: 240px;
+        }
+        
+        /* Mumlar */
+        .candles {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+            z-index: 100;
+        }
+        
+        .candle {
+            width: 24px;
+            height: 80px;
+            background: #fff;
+            border-radius: 12px 12px 0 0;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+            box-shadow: 0 0 15px rgba(255, 210, 21, 0.8);
+        }
+        
+        .candle:hover {
+            transform: scale(1.05);
+        }
+        
+        .candle-flame {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 35px;
+            background: #ffd215;
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.5s infinite alternate;
+            box-shadow: 0 0 25px rgba(255, 210, 21, 0.9);
+        }
+        
+        .candle-number {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ff3f48;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1); }
+        }
+        
+        .candle.out .candle-flame {
+            animation: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        /* Pastanın altındaki kart */
+        .birthday-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            font-size: 1.3rem;
+            color: #5a4027;
+            border: 3px solid #ff7fbf;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .birthday-card p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .birthday-card strong {
+            color: #ff3f48;
+            font-size: 1.5rem;
+        }
+        
+        /* Sürpriz sayfası */
+        .surprise-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .surprise-content {
+            background: #ffebd0;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 127, 191, 0.7);
+            position: relative;
+            transform: scale(0);
+            animation: popUp 0.8s forwards;
+        }
+        
+        @keyframes popUp {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .surprise-title {
+            font-family: 'Dancing Script', cursive;
+            color: #ff3f48;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .surprise-box {
+            width: 180px;
+            height: 180px;
+            background: #ff7d6d;
+            margin: 30px auto;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .surprise-box:hover {
+            transform: scale(1.05);
+        }
+        
+        .surprise-box:before {
+            content: "🎁";
+            font-size: 4rem;
+        }
+        
+        .surprise-card {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            z-index: 10;
+            animation: cardAppear 1s forwards;
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        @keyframes cardAppear {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        .card-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #ff3f48;
+            line-height: 1.4;
+        }
+        
+        .card-message span {
+            display: block;
+            margin-top: 20px;
+            font-size: 2rem;
+            color: #5a4027;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff3f48;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .close-btn:hover {
+            background: #ff6259;
+        }
+        
+        /* Referans pasta CSS'i */
+        .cake_bottom {
+            position: absolute;
+            width: 330px;
+            height: 5px;
+            bottom: 0px;
+            background: #9dc5c4;
+            border-top: 2px solid #e6e7e9;
+        }
+        
+        .cake_bottom2 {
+            position: absolute;
+            width: 320px;
+            bottom: 7px;
+            background: #cd7a1c;
+            height: 22px;
+            right: 5px;
+            border-radius: 3px 3px 0px 0px;
+            left: 5px;
+            box-shadow: -160px 0px 0px #ad631c inset;
+        }
+        
+        .cake_bottom3 {
+            box-shadow: 0px -3px 0px #fddbea, -155px 0px 0px #5a4027 inset;
+            height: 52px;
+            border-top: 5px solid #ff7ebe;
+            background: #744c28;
+            position: absolute;
+            width: 310px;
+            bottom: 29px;
+            right: 10px;
+            border-radius: 5px 5px 0px 0px;
+            left: 10px;
+        }
+        
+        .cake_top1 {
+            box-shadow: -115px 0px 0px #ff9201 inset;
+            height: 46px;
+            background: #ffb009;
+            position: absolute;
+            width: 230px;
+            bottom: 89px;
+            right: 50px;
+            border-radius: 5px 5px 0px 0px;
+            left: 50px;
+            border-bottom: 3px solid #c14500;
+        }
+        
+        .cake_top2 {
+            box-shadow: -70px 0px 0px #5b3f29 inset;
+            height: 52px;
+            background: #744c28;
+            position: absolute;
+            width: 140px;
+            bottom: 138px;
+            border-radius: 5px 5px 0px 0px;
+            left: 0px;
+            right: 0px;
+            margin: 0px auto;
+        }
+        
+        .cake_line {
+            bottom: 0px;
+            height: 30px;
+            width: 5px;
+            position: absolute;
+        }
+        
+        #cake_line1 { left: 2px; background: #ff9101; }
+        #cake_line2 { left: 12px; background: #ff9101; }
+        #cake_line3 { left: 22px; background: #ff9101; }
+        #cake_line4 { left: 32px; background: #ff9101; }
+        #cake_line5 { left: 42px; background: #ff9101; }
+        #cake_line6 { left: 52px; background: #ff9101; }
+        #cake_line7 { left: 62px; background: #ff9101; }
+        #cake_line8 { left: 72px; background: #ff9101; }
+        #cake_line9 { left: 82px; background: #ff9101; }
+        #cake_line10 { left: 92px; background: #ff9101; }
+        #cake_line11 { left: 102px; background: #ff9101; }
+        #cake_line12 { left: 112px; background: #ff9101; }
+        #cake_line13 { right: 3px; background: #ff7000; }
+        #cake_line14 { right: 13px; background: #ff7000; }
+        #cake_line15 { right: 23px; background: #ff7000; }
+        #cake_line16 { right: 33px; background: #ff7000; }
+        #cake_line17 { right: 43px; background: #ff7000; }
+        #cake_line18 { right: 53px; background: #ff7000; }
+        #cake_line19 { right: 63px; background: #ff7000; }
+        #cake_line20 { right: 73px; background: #ff7000; }
+        #cake_line21 { right: 83px; background: #ff7000; }
+        #cake_line22 { right: 93px; background: #ff7000; }
+        #cake_line23 { right: 103px; background: #ff7000; }
+        #cake_line24 { right: 113px; background: #ff7000; }
+        
+        .cherry {
+            width: 15px;
+            top: -15px;
+            height: 15px;
+            border-radius: 100%;
+            background: #fff;
+            position: absolute;
+            box-shadow: -2px -1px 0px 6px #ff4d59 inset;
+        }
+        
+        #cherry1 { left: 20px; }
+        #cherry2 { left: 64px; }
+        #cherry3 { left: 108px; }
+        #cherry4 { right: 64px; }
+        #cherry5 { right: 20px; }
+        
+        .cake_circle {
+            height: 56px;
+            width: 56px;
+            border-radius: 100%;
+            box-shadow: 0px 0px 0px 12px #ffebc8 inset;
+            top: -30px;
+            z-index: 100;
+            position: absolute;
+        }
+        
+        .circles {
+            position: absolute;
+            height: 30px;
+            width: 100%;
+            overflow: hidden;
+            top: 0px;
+        }
+        
+        #circle1 { left: -1px; }
+        #circle2 { left: 43px; }
+        #circle3 { left: 87px; }
+        #circle4 { right: 43px; }
+        #circle5 { right: -1px; }
+        
+        .cake_top1_creams {
+            height: 18px;
+            border-radius: 5px;
+            background: #f24282;
+            position: absolute;
+            top: 0px;
+            width: 100%;
+        }
+        
+        .cake_top1_cream1 {
+            position: absolute;
+            left: -3px;
+            height: 25px;
+            width: 15px;
+            border-radius: 9px;
+            background: #f14380;
+        }
+        
+        .cake_top1_cream2 {
+            position: absolute;
+            left: 12px;
+            height: 25px;
+            width: 10px;
+            border-radius: 9px;
+            background: #744c28;
+            top: 10px;
+        }
+        
+        .cake_top1_cream3 {
+            position: absolute;
+            left: 22px;
+            height: 23px;
+            width: 10px;
+            border-radius: 9px;
+            background: #f14380;
+        }
+        
+        .cake_top1_cream4 {
+            position: absolute;
+            left: 32px;
+            height: 25px;
+            width: 12px;
+            border-radius: 9px;
+            background: #744c28;
+            top: 13px;
+        }
+        
+        .cake_top1_cream5 {
+            position: absolute;
+            left: 44px;
+            height: 30px;
+            width: 13px;
+            border-radius: 9px;
+            background: #f14380;
+        }
+        
+        .cake_top1_cream6 {
+            position: absolute;
+            left: 57px;
+            height: 25px;
+            width: 13px;
+            border-radius: 9px;
+            background: #744c28;
+            top: 9px;
+        }
+        
+        .cake_top1_cream7 {
+            position: absolute;
+            right: -3px;
+            height: 22px;
+            width: 8px;
+            border-radius: 9px;
+            background: #f14380;
+        }
+        
+        .cake_top1_cream8 {
+            position: absolute;
+            right: 5px;
+            height: 25px;
+            width: 10px;
+            border-radius: 9px;
+            background: #5b3f29;
+            top: 8px;
+        }
+        
+        .cake_top1_cream9 {
+            position: absolute;
+            right: 15px;
+            height: 31px;
+            width: 10px;
+            border-radius: 9px;
+            background: #f14380;
+        }
+        
+        .cake_top1_cream10 {
+            position: absolute;
+            right: 25px;
+            height: 15px;
+            width: 10px;
+            border-radius: 9px;
+            background: #5b3f29;
+            top: 13px;
+        }
+        
+        .cake_top1_cream11 {
+            position: absolute;
+            right: 35px;
+            height: 24px;
+            width: 13px;
+            border-radius: 9px;
+            background: #f14380;
+        }
+        
+        .cake_top1_cream12 {
+            position: absolute;
+            right: 48px;
+            height: 15px;
+            width: 12px;
+            border-radius: 9px;
+            background: #5b3f29;
+            top: 10px;
+        }
+        
+        .cake_top1_cream13 {
+            position: absolute;
+            right: 60px;
+            height: 26px;
+            width: 10px;
+            border-radius: 9px;
+            background: #f14380;
+        }
+        
+        .cake_bottom3_creams {
+            height: 22px;
+            border-radius: 5px;
+            background: #ff7fbf;
+            position: absolute;
+            top: -5px;
+            width: 100%;
+        }
+        
+        .cake_bottom3_cream1 {
+            position: absolute;
+            left: -3px;
+            height: 35px;
+            width: 18px;
+            border-radius: 9px;
+            background: #ff7fbf;
+        }
+        
+        .cake_bottom3_cream2 {
+            position: absolute;
+            left: 15px;
+            height: 24px;
+            width: 15px;
+            border-radius: 9px;
+            top: 12px;
+            background: #744c28;
+        }
+        
+        .cake_bottom3_cream3 {
+            position: absolute;
+            left: 30px;
+            height: 38px;
+            width: 10px;
+            border-radius: 9px;
+            background: #ff7fbf;
+        }
+        
+        .cake_bottom3_cream4 {
+            position: absolute;
+            left: 40px;
+            height: 24px;
+            width: 15px;
+            border-radius: 9px;
+            top: 15px;
+            background: #744c28;
+        }
+        
+        .cake_bottom3_cream5 {
+            position: absolute;
+            left: 55px;
+            height: 30px;
+            width: 15px;
+            border-radius: 9px;
+            background: #ff7fbf;
+        }
+        
+        .cake_bottom3_cream6 {
+            position: absolute;
+            left: 70px;
+            height: 20px;
+            width: 12px;
+            border-radius: 100px;
+            top: 17px;
+            background: #744c28;
+        }
+        
+        .cake_bottom3_cream7 {
+            position: absolute;
+            left: 82px;
+            height: 40px;
+            width: 18px;
+            border-radius: 100px;
+            background: #ff7fbf;
+        }
+        
+        .cake_bottom3_cream8 {
+            position: absolute;
+            left: 100px;
+            height: 20px;
+            width: 22px;
+            border-radius: 100px;
+            top: 10px;
+            background: #744c28;
+        }
+        
+        .cake_bottom3_cream9 {
+            position: absolute;
+            left: 122px;
+            height: 67px;
+            width: 24px;
+            border-radius: 100px;
+            background: #ff7fbf;
+            z-index: 3;
+        }
+        
+        .cake_bottom3_cream10 {
+            position: absolute;
+            left: 146px;
+            height: 20px;
+            width: 9px;
+            border-radius: 100px;
+            top: 16px;
+            background: #744c28;
+        }
+        
+        .cake_bottom3_cream11 {
+            position: absolute;
+            right: 140px;
+            height: 37px;
+            width: 15px;
+            border-radius: 9px;
+            background: #ff7fbf;
+        }
+        
+        .cake_bottom3_cream12 {
+            position: absolute;
+            right: 128px;
+            height: 23px;
+            width: 12px;
+            border-radius: 100px;
+            top: 13px;
+            background: #5b3f27;
+        }
+        
+        .cake_bottom3_cream13 {
+            position: absolute;
+            left: 116px;
+            height: 59px;
+            width: 36px;
+            border-radius: 100px;
+            background: #744c28;
+            z-index: 2;
+            top: 15px;
+        }
+        
+        .cake_bottom3_cream14 {
+            position: absolute;
+            right: 108px;
+            height: 64px;
+            width: 20px;
+            border-radius: 9px;
+            background: #ff7fbf;
+            z-index: 3;
+        }
+        
+        .cake_bottom3_cream15 {
+            position: absolute;
+            right: 102px;
+            height: 55px;
+            width: 31px;
+            border-radius: 100px;
+            background: #5a4027;
+            z-index: 2;
+            top: 15px;
+        }
+        
+        .cake_bottom3_cream16 {
+            position: absolute;
+            right: 93px;
+            height: 23px;
+            width: 15px;
+            border-radius: 100px;
+            top: 8px;
+            background: #5b3f27;
+        }
+        
+        .cake_bottom3_cream17 {
+            position: absolute;
+            right: 78px;
+            height: 47px;
+            width: 15px;
+            border-radius: 9px;
+            background: #ff7fbf;
+        }
+        
+        .cake_bottom3_cream18 {
+            position: absolute;
+            right: 70px;
+            height: 23px;
+            width: 8px;
+            border-radius: 100px;
+            top: 16px;
+            background: #5b3f27;
+        }
+        
+        .cake_bottom3_cream19 {
+            position: absolute;
+            right: 58px;
+            height: 30px;
+            width: 12px;
+            border-radius: 9px;
+            background: #ff7fbf;
+        }
+        
+        .cake_bottom3_cream20 {
+            position: absolute;
+            right: 43px;
+            height: 23px;
+            width: 15px;
+            border-radius: 100px;
+            top: 8px;
+            background: #5b3f27;
+        }
+        
+        .cake_bottom3_cream21 {
+            position: absolute;
+            right: 28px;
+            height: 38px;
+            width: 15px;
+            border-radius: 9px;
+            background: #ff7fbf;
+        }
+        
+        .cake_bottom3_cream22 {
+            position: absolute;
+            right: 10px;
+            height: 23px;
+            width: 18px;
+            border-radius: 100px;
+            top: 14px;
+            background: #5b3f27;
+        }
+        
+        .cake_bottom3_cream23 {
+            position: absolute;
+            right: -3px;
+            height: 30px;
+            width: 13px;
+            border-radius: 9px;
+            background: #ff7fbf;
+        }
+        
+        .cake_bottom1_creams {
+            height: 10px;
+            position: absolute;
+            bottom: 0px;
+            width: 100%;
+        }
+        
+        .cake_bottom1_cream1 {
+            position: absolute;
+            left: 56px;
+            height: 6px;
+            width: 14px;
+            border-radius: 20px 20px 0px 0px;
+            background: #5a4027;
+            bottom: 0px;
+        }
+        
+        .cake_bottom1_cream2 {
+            position: absolute;
+            left: 115px;
+            height: 5px;
+            width: 10px;
+            border-radius: 20px 20px 0px 0px;
+            background: #5a4027;
+            bottom: 0px;
+        }
+        
+        .cake_bottom1_cream3 {
+            position: absolute;
+            right: 33px;
+            height: 8px;
+            width: 14px;
+            border-radius: 20px 20px 0px 0px;
+            background: #744c29;
+            bottom: 0px;
+        }
+        
+        .cake_bottom1_cream4 {
+            position: absolute;
+            right: 58px;
+            height: 5px;
+            width: 11px;
+            border-radius: 20px 20px 0px 0px;
+            background: #744c29;
+            bottom: 0px;
+        }
+        
+        /* Responsive tasarım */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .cake-container {
+                height: 280px;
+            }
+            
+            .cake {
+                width: 280px;
+                height: 200px;
+                transform: translateX(-50%) scale(0.85);
+            }
+            
+            .candle {
+                width: 20px;
+                height: 70px;
+            }
+            
+            .candle-number {
+                font-size: 1.8rem;
+            }
+            
+            .candles {
+                gap: 25px;
+            }
+            
+            .birthday-card {
+                padding: 20px;
+                font-size: 1.1rem;
+                margin-bottom: 30px;
+            }
+            
+            .card-message {
+                font-size: 2.2rem;
+            }
+            
+            .card-message span {
+                font-size: 1.6rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cake-container {
+                height: 250px;
+                margin-bottom: 30px;
+            }
+            
+            .cake {
+                width: 250px;
+                height: 180px;
+                transform: translateX(-50%) scale(0.75);
+            }
+            
+            .candle {
+                width: 18px;
+                height: 60px;
+            }
+            
+            .candle-number {
+                font-size: 1.6rem;
+                top: -40px;
+            }
+            
+            .candles {
+                gap: 20px;
+                top: 30px;
+            }
+            
+            .instruction {
+                font-size: 1rem;
+                margin-bottom: 30px;
+            }
+            
+            .birthday-card {
+                padding: 15px;
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+            
+            .surprise-content {
+                padding: 20px;
+            }
+            
+            .surprise-title {
+                font-size: 2rem;
+            }
+            
+            .surprise-box {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .surprise-box:before {
+                font-size: 3rem;
+            }
+            
+            .card-message {
+                font-size: 1.8rem;
+            }
+            
+            .card-message span {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Doğum Günün Kutlu Olsun! 🎉</h1>
+        
+        <div class="instruction">Pastadaki mumlara tıklayarak söndür ve sürprizi aç!</div>
+        <div class="instruction">(Bu Bir Veysel AKIN Çalışmasıdır...)</div>
+        
+        <!-- Pasta ve mumlar -->
+        <div class="cake-container">
+            <!-- Mumlar -->
+            <div class="candles" id="candles">
+                <div class="candle" data-number="2">
+                    <div class="candle-flame"></div>
+                    <div class="candle-number">2</div>
+                </div>
+                <div class="candle" data-number="5">
+                    <div class="candle-flame"></div>
+                    <div class="candle-number">5</div>
+                </div>
+            </div>
+            
+            <!-- Pasta -->
+            <div class="cake">
+                <div class="cake_bottom"></div>
+                <div class="cake_bottom2"></div>
+                <div class="cake_bottom3">
+                    <div class="cake_bottom3_creams"></div>
+                    <div class="cake_bottom3_cream1"></div>
+                    <div class="cake_bottom3_cream2"></div>
+                    <div class="cake_bottom3_cream3"></div>
+                    <div class="cake_bottom3_cream4"></div>
+                    <div class="cake_bottom3_cream5"></div>
+                    <div class="cake_bottom3_cream6"></div>
+                    <div class="cake_bottom3_cream7"></div>
+                    <div class="cake_bottom3_cream8"></div>
+                    <div class="cake_bottom3_cream9"></div>
+                    <div class="cake_bottom3_cream10"></div>
+                    <div class="cake_bottom3_cream11"></div>
+                    <div class="cake_bottom3_cream12"></div>
+                    <div class="cake_bottom3_cream13"></div>
+                    <div class="cake_bottom3_cream14"></div>
+                    <div class="cake_bottom3_cream15"></div>
+                    <div class="cake_bottom3_cream16"></div>
+                    <div class="cake_bottom3_cream17"></div>
+                    <div class="cake_bottom3_cream18"></div>
+                    <div class="cake_bottom3_cream19"></div>
+                    <div class="cake_bottom3_cream20"></div>
+                    <div class="cake_bottom3_cream21"></div>
+                    <div class="cake_bottom3_cream22"></div>
+                    <div class="cake_bottom3_cream23"></div>
+                </div>
+                <div class="cake_top1">
+                    <div class="cake_top1_creams"></div>
+                    <div class="cake_top1_cream1"></div>
+                    <div class="cake_top1_cream2"></div>
+                    <div class="cake_top1_cream3"></div>
+                    <div class="cake_top1_cream4"></div>
+                    <div class="cake_top1_cream5"></div>
+                    <div class="cake_top1_cream6"></div>
+                    <div class="cake_top1_cream7"></div>
+                    <div class="cake_top1_cream8"></div>
+                    <div class="cake_top1_cream9"></div>
+                    <div class="cake_top1_cream10"></div>
+                    <div class="cake_top1_cream11"></div>
+                    <div class="cake_top1_cream12"></div>
+                    <div class="cake_top1_cream13"></div>
+                    <div class="cake_bottom1_creams"></div>
+                    <div class="cake_bottom1_cream1"></div>
+                    <div class="cake_bottom1_cream2"></div>
+                    <div class="cake_bottom1_cream3"></div>
+                    <div class="cake_bottom1_cream4"></div>
+                </div>
+                <div class="cake_top2">
+                    <div class="cake_line" id="cake_line1"></div>
+                    <div class="cake_line" id="cake_line2"></div>
+                    <div class="cake_line" id="cake_line3"></div>
+                    <div class="cake_line" id="cake_line4"></div>
+                    <div class="cake_line" id="cake_line5"></div>
+                    <div class="cake_line" id="cake_line6"></div>
+                    <div class="cake_line" id="cake_line7"></div>
+                    <div class="cake_line" id="cake_line8"></div>
+                    <div class="cake_line" id="cake_line9"></div>
+                    <div class="cake_line" id="cake_line10"></div>
+                    <div class="cake_line" id="cake_line11"></div>
+                    <div class="cake_line" id="cake_line12"></div>
+                    <div class="cake_line" id="cake_line13"></div>
+                    <div class="cake_line" id="cake_line14"></div>
+                    <div class="cake_line" id="cake_line15"></div>
+                    <div class="cake_line" id="cake_line16"></div>
+                    <div class="cake_line" id="cake_line17"></div>
+                    <div class="cake_line" id="cake_line18"></div>
+                    <div class="cake_line" id="cake_line19"></div>
+                    <div class="cake_line" id="cake_line20"></div>
+                    <div class="cake_line" id="cake_line21"></div>
+                    <div class="cake_line" id="cake_line22"></div>
+                    <div class="cake_line" id="cake_line23"></div>
+                    <div class="cake_line" id="cake_line24"></div>
+                    <div class="cherry" id="cherry1"></div>
+                    <div class="cherry" id="cherry2"></div>
+                    <div class="cherry" id="cherry3"></div>
+                    <div class="cherry" id="cherry4"></div>
+                    <div class="cherry" id="cherry5"></div>
+                    <div class="circles">
+                        <div class="cake_circle" id="circle1"></div>
+                        <div class="cake_circle" id="circle2"></div>
+                        <div class="cake_circle" id="circle3"></div>
+                        <div class="cake_circle" id="circle4"></div>
+                        <div class="cake_circle" id="circle5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pastanın altındaki kart -->
+        <div class="birthday-card">
+            <p><strong>🎂 Daha Nice Yaşlarına!! 🎂</strong></p>
+            <p>Bugün senin özel günün! Pastanın üzerindeki yanan mumlara tıklayarak söndür ve dilek tut.</p>
+            <p>Mumları söndürdükten sonra sürpriz seni bekliyor olacak!</p>
+        </div>
+    </div>
+    
+    <!-- Sürpriz sayfası (gizli) -->
+    <div class="surprise-page" id="surprisePage">
+        <div class="surprise-content">
+            <h2 class="surprise-title">Sürpriz!</h2>
+            <p>Tüm mumları söndürdüğün için teşekkürler! Şimdi aşağıdaki hediyeye tıklayarak sürprizi aç.</p>
+            
+            <div class="surprise-box" id="surpriseBox">
+                <!-- Hediye kutusu -->
+            </div>
+            
+            <!-- Sürpriz kart -->
+            <div class="surprise-card" id="surpriseCard">
+                <div class="card-message">
+                    İyi ki doğdun güzelim!<br>
+                    <span>Nice mutlu yaşlara!</span>
+                </div>
+            </div>
+            
+            <button class="close-btn" id="closeBtn">✕</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const candles = document.querySelectorAll('.candle');
+            const surprisePage = document.getElementById('surprisePage');
+            const surpriseBox = document.getElementById('surpriseBox');
+            const surpriseCard = document.getElementById('surpriseCard');
+            const closeBtn = document.getElementById('closeBtn');
+            
+            let blownCandles = 0;
+            const totalCandles = candles.length;
+            
+            // Her bir mum için tıklama olayı
+            candles.forEach(candle => {
+                candle.addEventListener('click', function() {
+                    // Mum zaten sönmüşse tekrar işlem yapma
+                    if (this.classList.contains('out')) return;
+                    
+                    // Mumun alevini söndür
+                    this.classList.add('out');
+                    
+                    // Mumun üzerindeki numarayı kaldır
+                    const numberElement = this.querySelector('.candle-number');
+                    numberElement.style.opacity = '0';
+                    numberElement.style.transition = 'opacity 0.5s';
+                    
+                    // Sönme efekti için küçük bir duman efekti ekleyelim
+                    const smoke = document.createElement('div');
+                    smoke.style.position = 'absolute';
+                    smoke.style.top = '-30px';
+                    smoke.style.left = '50%';
+                    smoke.style.transform = 'translateX(-50%)';
+                    smoke.style.width = '20px';
+                    smoke.style.height = '20px';
+                    smoke.style.backgroundColor = 'rgba(100, 100, 100, 0.3)';
+                    smoke.style.borderRadius = '50%';
+                    smoke.style.animation = 'smokeRise 1s forwards';
+                    this.appendChild(smoke);
+                    
+                    // Duman animasyonu için CSS ekleyelim
+                    if (!document.querySelector('#smokeAnimation')) {
+                        const style = document.createElement('style');
+                        style.id = 'smokeAnimation';
+                        style.innerHTML = `
+                            @keyframes smokeRise {
+                                0% { transform: translateX(-50%) scale(1); opacity: 0.7; }
+                                100% { transform: translateX(-50%) translateY(-30px) scale(2); opacity: 0; }
+                            }
+                        `;
+                        document.head.appendChild(style);
+                    }
+                    
+                    // 1 saniye sonra dumanı kaldır
+                    setTimeout(() => {
+                        if (smoke.parentNode) {
+                            smoke.remove();
+                        }
+                    }, 1000);
+                    
+                    // Sönmüş mum sayısını artır
+                    blownCandles++;
+                    
+                    // Tüm mumlar söndürüldüyse sürpriz sayfasını göster
+                    if (blownCandles === totalCandles) {
+                        setTimeout(() => {
+                            surprisePage.style.display = 'flex';
+                            document.body.style.overflow = 'hidden';
+                        }, 1000);
+                    }
+                });
+            });
+            
+            // Sürpriz kutusuna tıklama olayı
+            surpriseBox.addEventListener('click', function() {
+                // Kartı göster
+                surpriseCard.style.display = 'block';
+                
+                // Kutuya tıklandıktan sonra kutuya animasyon ekleyelim
+                this.style.transform = 'scale(0.9)';
+                this.style.backgroundColor = '#ff6259';
+                this.style.transition = 'all 0.3s';
+                
+                setTimeout(() => {
+                    this.innerHTML = "🎉";
+                    this.style.transform = 'scale(1.1)';
+                }, 300);
+                
+                // 3 saniye sonra kutuya geri dön
+                setTimeout(() => {
+                    this.innerHTML = "🎁";
+                    this.style.transform = 'scale(1)';
+                    this.style.backgroundColor = '#ff7d6d';
+                }, 3000);
+            });
+            
+            // Kapatma butonu işlevi
+            closeBtn.addEventListener('click', function() {
+                surprisePage.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Sürpriz sayfası dışına tıklanınca kapat
+            surprisePage.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    surprisePage.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Klavye kısayolları
+            document.addEventListener('keydown', function(e) {
+                // Boşluk tuşu - sayfayı kaydır
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    window.scrollBy({
+                        top: window.innerHeight * 0.8,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                // Escape tuşu - sürpriz sayfasını kapat
+                if (e.code === 'Escape' && surprisePage.style.display === 'flex') {
+                    surprisePage.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
